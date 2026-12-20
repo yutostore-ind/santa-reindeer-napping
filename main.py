@@ -196,7 +196,7 @@ def pine(cv, cx, base, h, color=PINE):
         yt = yb - h * 0.46
         cv.polygon([(cx - w * fw, yb), (cx + w * fw, yb), (cx, yt)],
                    PINE_LIT if i == 2 else color)
-    cv.polygon([(cx - w * 0.16, base - h * 0.86), (cx + w * 0.16, base - h * 0.86),
+    cv.polygon([(cx - w * 0.09, base - h * 0.92), (cx + w * 0.09, base - h * 0.92),
                 (cx, base - h * 1.02)], SNOW)
 
 
@@ -271,8 +271,8 @@ def draw():
     cv.circle(796, 372, 52, SKIN)                            # face
     cv.ellipse(796, 430, 58, 62, WHITE)                      # beard
     cv.ellipse(796, 404, 44, 34, WHITE)
-    cv.circle(776, 366, 6, INK)                              # eyes, wide awake
-    cv.circle(816, 366, 6, INK)
+    cv.circle(772, 370, 6, INK)                              # eyes, wide awake,
+    cv.circle(812, 370, 6, INK)                              # glaring down-left
     cv.line([(758, 344), (786, 336)], 9, WHITE)              # raised brows
     cv.line([(806, 336), (834, 344)], 9, WHITE)
     cv.circle(796, 388, 11, PINK)                            # nose
@@ -282,8 +282,14 @@ def draw():
     cv.rect(738, 330, 116, 28, WHITE)
     cv.circle(888, 258, 22, WHITE)                           # pompom
     # arm holding slack reins out toward the reindeer
-    cv.line(bez((748, 462), (700, 478), (672, 500), (656, 528)), 34, RED)
-    cv.circle(652, 532, 19, SKIN)
+    cv.line(bez((748, 462), (712, 472), (688, 490), (672, 512)), 34, RED)
+    cv.circle(668, 516, 19, SKIN)
+    # lantern hanging off the sleigh front, still lit and waiting
+    cv.line([(664, 492), (646, 528)], 6, GOLD_DARK)
+    cv.circle(644, 552, 30, (250, 214, 140))
+    cv.rect(628, 532, 32, 42, GOLD_DARK)
+    cv.rect(634, 538, 20, 30, (255, 226, 150))
+    cv.polygon([(624, 532), (664, 532), (644, 514)], INK)
     # other arm dangling a pocket watch
     cv.line(bez((846, 466), (884, 492), (892, 520), (886, 548)), 34, RED)
     cv.circle(884, 552, 18, SKIN)
@@ -292,20 +298,7 @@ def draw():
     cv.circle(884, 622, 20, WHITE)
     cv.line([(884, 622), (884, 608)], 5, INK)
     cv.line([(884, 622), (896, 628)], 5, INK)
-    # boot tapping over the sleigh edge + motion arcs
-    cv.line([(742, 556), (700, 606)], 36, RED_DARK)
-    cv.polygon([(664, 596), (716, 596), (722, 630), (664, 630)], INK)
-    cv.ring(668, 612, 34, 26, 6, SNOW_DEEP, 0, 120, 240)
-    cv.ring(668, 612, 52, 40, 6, SNOW_DEEP, 0, 130, 230)
-
-    # slack reins sagging from Santa's hand down into the snow,
-    # then up to the reindeer's crooked collar
-    rein = bez((652, 532), (560, 640), (520, 800), (452, 812)) + \
-        bez((452, 812), (400, 800), (372, 716), (368, 640))[1:]
-    cv.line(rein, 9, BROWN)
-    rein2 = bez((652, 540), (580, 700), (540, 850), (470, 858)) + \
-        bez((470, 858), (420, 850), (392, 760), (386, 668))[1:]
-    cv.line(rein2, 9, (70, 42, 28))
+    # (slack reins are drawn after the reindeer so they stay visible)
 
     # ---------- the reindeer, flopped asleep ----------
     cv.ellipse(408, 856, 300, 52, SNOW_SHADE)                # shadow hollow
@@ -314,16 +307,15 @@ def draw():
     cv.ellipse(140, 838, 30, 20, INK, -10)
     cv.line(bez((560, 796), (620, 836), (676, 842), (724, 828)), 44, DEER_DARK)
     cv.ellipse(734, 824, 30, 20, INK, 8)
-    # one hind leg kicked up in a dream
-    cv.line(bez((596, 690), (668, 640), (700, 580), (692, 512)), 46, DEER)
-    cv.ellipse(690, 498, 26, 36, INK, 14)
-    cv.ring(690, 470, 44, 30, 6, SNOW_DEEP, 0, 200, 340)
+    # one hind leg draped lazily over the belly, hoof dangling
+    cv.line(bez((560, 664), (612, 700), (626, 748), (612, 792)), 42, DEER_DARK)
+    cv.ellipse(608, 806, 24, 30, INK, -8)
 
     # tail
     cv.ellipse(642, 648, 40, 30, CREAM, 32)
     # body, a big warm loaf
     cv.ellipse(428, 712, 252, 138, DEER, -4)
-    cv.ellipse(440, 762, 208, 92, DEER_LIGHT, -4)            # belly light
+    cv.ellipse(452, 796, 186, 62, DEER_LIGHT, -4)            # belly light
     for x, y, r in [(330, 648, 20), (408, 622, 15), (486, 646, 18),
                     (540, 700, 13), (300, 706, 12)]:
         cv.circle(x, y, r, DEER_LIGHT)                       # spots
@@ -359,8 +351,8 @@ def draw():
     # head resting sideways on the present
     cv.ellipse(272, 646, 118, 92, DEER, -14)
     cv.ellipse(196, 692, 76, 54, DEER_LIGHT, -16)            # muzzle
-    cv.ellipse(356, 566, 44, 22, DEER_DARK, 38)              # flopped ear
-    cv.ellipse(356, 566, 26, 12, PINK, 38)
+    cv.ellipse(372, 588, 40, 19, DEER_DARK, 42)              # flopped ear
+    cv.ellipse(372, 588, 22, 10, PINK, 42)
     cv.circle(138, 676, 30, NOSE_GLOW)                       # nose glow
     cv.circle(138, 676, 21, NOSE)                            # the famous nose, dimmed
     cv.circle(131, 668, 6, (255, 190, 180))
@@ -374,21 +366,25 @@ def draw():
     cv.polygon([(196, 742), (210, 742), (203, 770)], (150, 200, 245))
     cv.circle(203, 742, 8, (150, 200, 245))
 
-    # crooked collar, slipped halfway down the neck, bells askew
-    cv.polygon([(330, 596), (392, 624), (368, 716), (306, 684)], RED)
-    cv.polygon([(330, 596), (392, 624), (386, 650), (324, 622)], RED_DARK)
-    for x, y in [(352, 640), (340, 676), (326, 706)]:
-        cv.circle(x, y, 15, GOLD)
+    # crooked collar, slipped halfway down the neck, bells askew:
+    # a curved band hugging the neck, tilted like it was put on in a hurry
+    collar = bez((346, 600), (392, 632), (394, 688), (342, 738))
+    cv.line(collar, 40, RED)
+    cv.line(bez((358, 604), (398, 636), (398, 686), (352, 732)), 10, RED_DARK)
+    for x, y in [(374, 630), (378, 672), (360, 710)]:
+        cv.circle(x, y, 16, GOLD)
         cv.circle(x - 5, y - 5, 5, (255, 230, 170))
-    cv.circle(398, 640, 14, GOLD)                            # one bell escaped
-    cv.line([(386, 632), (398, 640)], 5, GOLD_DARK)
+    cv.circle(404, 622, 14, GOLD)                            # one bell escaped
+    cv.line([(392, 616), (404, 622)], 5, GOLD_DARK)
 
-    # harness strap across the body: buckled at the top,
-    # loose end trailing off into the snow with its buckle
-    cv.polygon([(452, 592), (510, 606), (470, 806), (414, 792)], RED)
-    cv.polygon([(452, 592), (510, 606), (504, 634), (446, 620)], RED_DARK)
-    cv.rect(448, 640, 44, 36, GOLD)                          # buckle plate
-    cv.rect(458, 650, 24, 16, RED)
+    # harness strap across the body, following its curve: fastened at
+    # the top with an open buckle, loose end trailing into the snow
+    strap = bez((490, 608), (514, 684), (502, 766), (452, 822))
+    cv.line(strap, 38, RED)
+    cv.line(bez((504, 612), (526, 684), (514, 762), (466, 818)), 9, RED_DARK)
+    cv.polygon([(462, 618), (512, 630), (506, 672), (456, 660)], GOLD)  # open buckle
+    cv.polygon([(474, 632), (500, 638), (497, 658), (471, 652)], RED)
+    cv.line([(506, 644), (540, 624)], 8, GOLD_DARK)          # buckle tongue, unlatched
     loose = bez((448, 800), (420, 862), (330, 892), (238, 878)) + \
         bez((238, 878), (180, 868), (150, 852), (128, 838))[1:]
     cv.line(loose, 26, RED)
@@ -401,8 +397,14 @@ def draw():
     cv.line(hang, 24, RED_DARK)
     cv.circle(380, 852, 15, GOLD)
 
+    # slack reins from Santa's hand, sagging across the snow and the
+    # belly up to the crooked collar: nobody is pulling anything
+    rein = bez((668, 516), (626, 690), (584, 852), (472, 884)) + \
+        bez((472, 884), (406, 880), (372, 806), (368, 726))[1:]
+    cv.line(rein, 10, BROWN)
+
     # sleep bubbles rising from the nose (no letters, just bubbles)
-    for x, y, r in [(104, 612, 17), (76, 556, 24), (58, 488, 33)]:
+    for x, y, r in [(130, 606, 17), (104, 548, 24), (88, 478, 33)]:
         cv.ring(x, y, r, r, 7, (190, 220, 250))
         cv.circle(x - r * 0.35, y - r * 0.35, max(4, r * 0.22), WHITE)
     sparkle(cv, 150, 540, 13)
